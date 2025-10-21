@@ -1,0 +1,3 @@
+/Users/peko/Projects/GithubProjects/cpp-parser/build/CMakeFiles/Compiler.dir
+/Users/peko/Projects/GithubProjects/cpp-parser/build/CMakeFiles/edit_cache.dir
+/Users/peko/Projects/GithubProjects/cpp-parser/build/CMakeFiles/rebuild_cache.dir
