@@ -77,6 +77,7 @@ void Lexer::skipWhitespace() {
     }
 }
 
+//设置在判断操作符之前，避免与除号 "/" 混淆
 void Lexer::skipComment() {
     if (currentChar == '/' && currentPos + 1 < static_cast<int>(currentLine.length()) && 
         currentLine[currentPos + 1] == '/') {
