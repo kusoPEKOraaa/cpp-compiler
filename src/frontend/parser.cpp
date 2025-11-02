@@ -3,6 +3,7 @@
 #include "../../include/errorType.h"
 #include <iostream>
 
+// 构造语法分析器并缓存 token 流、错误处理器以及输出句柄
 Parser::Parser(const std::vector<Token>& tokenStream,
                ErrorHandler& handler,
                const std::string& outputFilename,
@@ -26,14 +27,17 @@ Parser::Parser(const std::vector<Token>& tokenStream,
     }
 }
 
+// 解析整个编译单元，生成语法树根节点
 void Parser::parse() {
     root = parseCompUnit();
 }
 
+// 获取语法树根节点供后续阶段使用
 std::shared_ptr<ParseTreeNode> Parser::getAST() const {
     return root;
 }
 
+// 查看当前位置偏移处的 token 而不前进
 Token Parser::peek(int offset) const {
     size_t pos = index + static_cast<size_t>(offset);
     if (pos >= tokens.size()) {
@@ -42,14 +46,17 @@ Token Parser::peek(int offset) const {
     return tokens[pos];
 }
 
+// 判断给定偏移位置是否已到输入结束
 bool Parser::isAtEnd(int offset) const {
     return peek(offset).type == END_OF_FILE;
 }
 
+// 检查偏移位置的 token 类型是否匹配
 bool Parser::check(TokenType type, int offset) const {
     return !isAtEnd(offset) && peek(offset).type == type;
 }
 
+// 消费当前 token 并推进索引
 Token Parser::consume() {
     Token token = peek();
     if (!isAtEnd()) {
@@ -62,6 +69,7 @@ Token Parser::consume() {
     return token;
 }
 
+// 若当前 token 符合期望类型则消费它
 bool Parser::match(TokenType type) {
     if (check(type)) {
         consume();
@@ -70,6 +78,7 @@ bool Parser::match(TokenType type) {
     return false;
 }
 
+// 期望一个特定类型的 token，失败时记录语法错误
 bool Parser::expect(TokenType type, ErrorType errorType) {
     if (match(type)) {
         return true;
@@ -81,26 +90,31 @@ bool Parser::expect(TokenType type, ErrorType errorType) {
     return false;
 }
 
+// 将已消费的 token 写入语法分析输出
 void Parser::emitToken(const Token& token) {
     if (outputEnabled && output.is_open()) {
         output << tokenTypeToString(token.type) << " " << token.value << '\n';
     }
 }
 
+// 输出一个归约完成的非终结符标记
 void Parser::emitNonTerminal(const std::string& name) {
     if (outputEnabled && output.is_open()) {
         output << name << '\n';
     }
 }
 
+// 获取当前用于报错的行号
 int Parser::currentLineForError() const {
     return lastTokenLine > 0 ? lastTokenLine : peek().line;
 }
 
+// 判断 token 是否是一元运算符 + - 或 !
 bool Parser::isUnaryOp(TokenType type) const {
     return type == PLUS || type == MINU || type == NOT;
 }
 
+// 在分析停滞时强制前进一个 token 以恢复
 bool Parser::recoverFromStall(size_t startIndex) {
     if (index != startIndex) {
         return true;
@@ -112,6 +126,7 @@ bool Parser::recoverFromStall(size_t startIndex) {
     return true;
 }
 
+// 判断当前位置是否开始一个函数定义
 bool Parser::isFuncDefStart(int offset) const {
     Token t0 = peek(offset);
     Token t1 = peek(offset + 1);
@@ -127,6 +142,7 @@ bool Parser::isFuncDefStart(int offset) const {
     return false;
 }
 
+// 判断当前位置是否开始一个变量或常量声明
 bool Parser::isDeclStart(int offset) const {
     Token t0 = peek(offset);
     if (t0.type == CONSTTK || t0.type == STATICTK) {
@@ -142,6 +158,7 @@ bool Parser::isDeclStart(int offset) const {
     return false;
 }
 
+// 判定当前语句是否为赋值语句（排除函数调用）
 bool Parser::isAssignStmt() const {
     if (!check(IDENFR)) {
         return false;
@@ -180,10 +197,12 @@ bool Parser::isAssignStmt() const {
     return false;
 }
 
+// 创建一个非终结符语法树节点
 std::shared_ptr<ParseTreeNode> Parser::makeNonTerminal(const std::string& name) {
     return std::make_shared<ParseTreeNode>(name);
 }
 
+// 解析顶层编译单元，由声明、函数和主函数组成
 std::shared_ptr<ParseTreeNode> Parser::parseCompUnit() {
     auto node = makeNonTerminal("<CompUnit>");
     while (isDeclStart()) {
@@ -206,6 +225,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseCompUnit() {
     return node;
 }
 
+// 解析一条常量或变量声明
 std::shared_ptr<ParseTreeNode> Parser::parseDecl() {
     auto node = makeNonTerminal("<Decl>");
     if (check(CONSTTK)) {
@@ -216,6 +236,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseDecl() {
     return node;
 }
 
+// 解析 const 声明语句
 std::shared_ptr<ParseTreeNode> Parser::parseConstDecl() {
     auto node = makeNonTerminal("<ConstDecl>");
     expect(CONSTTK);
@@ -229,6 +250,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseConstDecl() {
     return node;
 }
 
+// 解析变量声明语句
 std::shared_ptr<ParseTreeNode> Parser::parseVarDecl() {
     auto node = makeNonTerminal("<VarDecl>");
     if (match(STATICTK)) {
@@ -244,12 +266,14 @@ std::shared_ptr<ParseTreeNode> Parser::parseVarDecl() {
     return node;
 }
 
+// 解析基础类型 BType（当前仅支持 int）
 std::shared_ptr<ParseTreeNode> Parser::parseBType() {
     auto node = makeNonTerminal("<BType>");
     expect(INTTK);
     return node;
 }
 
+// 解析一个 const 定义条目
 std::shared_ptr<ParseTreeNode> Parser::parseConstDef() {
     auto node = makeNonTerminal("<ConstDef>");
     expect(IDENFR);
@@ -263,6 +287,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseConstDef() {
     return node;
 }
 
+// 解析常量初始值，可为标量或列表
 std::shared_ptr<ParseTreeNode> Parser::parseConstInitVal() {
     auto node = makeNonTerminal("<ConstInitVal>");
     if (match(LBRACE)) {
@@ -280,6 +305,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseConstInitVal() {
     return node;
 }
 
+// 解析单个变量定义条目
 std::shared_ptr<ParseTreeNode> Parser::parseVarDef() {
     auto node = makeNonTerminal("<VarDef>");
     expect(IDENFR);
@@ -294,6 +320,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseVarDef() {
     return node;
 }
 
+// 解析变量初始值表达式或列表
 std::shared_ptr<ParseTreeNode> Parser::parseInitVal() {
     auto node = makeNonTerminal("<InitVal>");
     if (match(LBRACE)) {
@@ -311,6 +338,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseInitVal() {
     return node;
 }
 
+// 解析普通函数定义
 std::shared_ptr<ParseTreeNode> Parser::parseFuncDef() {
     auto node = makeNonTerminal("<FuncDef>");
     node->children.push_back(parseFuncType());
@@ -325,6 +353,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseFuncDef() {
     return node;
 }
 
+// 解析主函数 main 的定义
 std::shared_ptr<ParseTreeNode> Parser::parseMainFuncDef() {
     auto node = makeNonTerminal("<MainFuncDef>");
     expect(INTTK);
@@ -336,6 +365,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseMainFuncDef() {
     return node;
 }
 
+// 解析函数返回类型
 std::shared_ptr<ParseTreeNode> Parser::parseFuncType() {
     auto node = makeNonTerminal("<FuncType>");
     if (check(VOIDTK) || check(INTTK)) {
@@ -347,6 +377,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseFuncType() {
     return node;
 }
 
+// 解析函数形参列表
 std::shared_ptr<ParseTreeNode> Parser::parseFuncFParams() {
     auto node = makeNonTerminal("<FuncFParams>");
     node->children.push_back(parseFuncFParam());
@@ -357,6 +388,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseFuncFParams() {
     return node;
 }
 
+// 解析单个函数形参
 std::shared_ptr<ParseTreeNode> Parser::parseFuncFParam() {
     auto node = makeNonTerminal("<FuncFParam>");
     node->children.push_back(parseBType());
@@ -368,6 +400,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseFuncFParam() {
     return node;
 }
 
+// 解析语句块及其内部条目
 std::shared_ptr<ParseTreeNode> Parser::parseBlock() {
     auto node = makeNonTerminal("<Block>");
     expect(LBRACE);
@@ -383,6 +416,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseBlock() {
     return node;
 }
 
+// 解析语句块项，可能是声明或语句
 std::shared_ptr<ParseTreeNode> Parser::parseBlockItem() {
     if (isDeclStart()) {
         return parseDecl();
@@ -390,6 +424,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseBlockItem() {
     return parseStmt();
 }
 
+// 解析各类语句结构
 std::shared_ptr<ParseTreeNode> Parser::parseStmt() {
     auto node = makeNonTerminal("<Stmt>");
     if (check(LBRACE)) {
@@ -459,6 +494,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseStmt() {
     return node;
 }
 
+// 解析 for 循环中的初始化或步进子句
 std::shared_ptr<ParseTreeNode> Parser::parseForStmt() {
     auto node = makeNonTerminal("<ForStmt>");
     node->children.push_back(parseLVal());
@@ -473,6 +509,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseForStmt() {
     return node;
 }
 
+// 解析左值表达式，支持数组下标
 std::shared_ptr<ParseTreeNode> Parser::parseLVal() {
     auto node = makeNonTerminal("<LVal>");
     expect(IDENFR);
@@ -484,6 +521,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseLVal() {
     return node;
 }
 
+// 解析基本表达式（括号、左值或常量）
 std::shared_ptr<ParseTreeNode> Parser::parsePrimaryExp() {
     auto node = makeNonTerminal("<PrimaryExp>");
     if (match(LPARENT)) {
@@ -498,6 +536,7 @@ std::shared_ptr<ParseTreeNode> Parser::parsePrimaryExp() {
     return node;
 }
 
+// 解析纯数值常量
 std::shared_ptr<ParseTreeNode> Parser::parseNumber() {
     auto node = makeNonTerminal("<Number>");
     expect(INTCON);
@@ -505,6 +544,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseNumber() {
     return node;
 }
 
+// 解析一元表达式，涵盖函数调用与单目运算
 std::shared_ptr<ParseTreeNode> Parser::parseUnaryExp() {
     auto node = makeNonTerminal("<UnaryExp>");
     if (check(IDENFR) && peek(1).type == LPARENT) {
@@ -524,6 +564,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseUnaryExp() {
     return node;
 }
 
+// 解析并消费一个一元运算符
 std::shared_ptr<ParseTreeNode> Parser::parseUnaryOp() {
     auto node = makeNonTerminal("<UnaryOp>");
     if (isUnaryOp(peek().type)) {
@@ -535,6 +576,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseUnaryOp() {
     return node;
 }
 
+// 解析乘除模表达式
 std::shared_ptr<ParseTreeNode> Parser::parseMulExp() {
     auto node = makeNonTerminal("<MulExp>");
     node->children.push_back(parseUnaryExp());
@@ -547,6 +589,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseMulExp() {
     return node;
 }
 
+// 解析加减表达式
 std::shared_ptr<ParseTreeNode> Parser::parseAddExp() {
     auto node = makeNonTerminal("<AddExp>");
     node->children.push_back(parseMulExp());
@@ -559,6 +602,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseAddExp() {
     return node;
 }
 
+// 解析关系运算表达式
 std::shared_ptr<ParseTreeNode> Parser::parseRelExp() {
     auto node = makeNonTerminal("<RelExp>");
     node->children.push_back(parseAddExp());
@@ -571,6 +615,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseRelExp() {
     return node;
 }
 
+// 解析相等性比较表达式
 std::shared_ptr<ParseTreeNode> Parser::parseEqExp() {
     auto node = makeNonTerminal("<EqExp>");
     node->children.push_back(parseRelExp());
@@ -583,6 +628,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseEqExp() {
     return node;
 }
 
+// 解析逻辑与表达式
 std::shared_ptr<ParseTreeNode> Parser::parseLAndExp() {
     auto node = makeNonTerminal("<LAndExp>");
     node->children.push_back(parseEqExp());
@@ -595,6 +641,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseLAndExp() {
     return node;
 }
 
+// 解析逻辑或表达式
 std::shared_ptr<ParseTreeNode> Parser::parseLOrExp() {
     auto node = makeNonTerminal("<LOrExp>");
     node->children.push_back(parseLAndExp());
@@ -607,6 +654,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseLOrExp() {
     return node;
 }
 
+// 解析通用表达式入口（AddExp）
 std::shared_ptr<ParseTreeNode> Parser::parseExp() {
     auto node = makeNonTerminal("<Exp>");
     node->children.push_back(parseAddExp());
@@ -614,6 +662,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseExp() {
     return node;
 }
 
+// 解析条件表达式（逻辑或）
 std::shared_ptr<ParseTreeNode> Parser::parseCond() {
     auto node = makeNonTerminal("<Cond>");
     node->children.push_back(parseLOrExp());
@@ -621,6 +670,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseCond() {
     return node;
 }
 
+// 解析常量表达式（AddExp）
 std::shared_ptr<ParseTreeNode> Parser::parseConstExp() {
     auto node = makeNonTerminal("<ConstExp>");
     node->children.push_back(parseAddExp());
@@ -628,6 +678,7 @@ std::shared_ptr<ParseTreeNode> Parser::parseConstExp() {
     return node;
 }
 
+// 解析函数实参列表
 std::shared_ptr<ParseTreeNode> Parser::parseFuncRParams() {
     auto node = makeNonTerminal("<FuncRParams>");
     node->children.push_back(parseExp());
