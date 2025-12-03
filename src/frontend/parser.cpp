@@ -183,10 +183,10 @@ bool Parser::isAssignStmt() const {
                 return false;
             }
             --bracketDepth;
+        } else if (type == ASSIGN) {
+            return true;
         } else if (type == LPARENT && bracketDepth == 0) {
             return false;
-        } else if (type == ASSIGN && bracketDepth == 0) {
-            return true;
         } else if ((type == SEMICN || type == COMMA || type == RPARENT) && bracketDepth == 0) {
             return false;
         } else if (type == END_OF_FILE) {

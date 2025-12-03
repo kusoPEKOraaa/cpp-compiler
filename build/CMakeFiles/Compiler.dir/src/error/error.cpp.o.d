@@ -1,7 +1,7 @@
 CMakeFiles/Compiler.dir/src/error/error.cpp.o: \
-  /Users/peko/Projects/GithubProjects/cpp-parser/src/error/error.cpp \
-  /Users/peko/Projects/GithubProjects/cpp-parser/src/error/../../include/error.h \
-  /Users/peko/Projects/GithubProjects/cpp-parser/src/error/../../include/errorType.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/error/error.cpp \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/error/../../include/error.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/error/../../include/errorType.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/max.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/comp.h \

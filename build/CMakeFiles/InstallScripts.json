@@ -1,7 +1,7 @@
 {
 	"InstallScripts" : 
 	[
-		"/Users/peko/Projects/GithubProjects/cpp-parser/build/cmake_install.cmake"
+		"/Users/peko/Projects/GithubProjects/cpp-compiler/build/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

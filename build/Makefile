@@ -57,10 +57,10 @@ RM = /opt/homebrew/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /Users/peko/Projects/GithubProjects/cpp-parser
+CMAKE_SOURCE_DIR = /Users/peko/Projects/GithubProjects/cpp-compiler
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /Users/peko/Projects/GithubProjects/cpp-parser/build
+CMAKE_BINARY_DIR = /Users/peko/Projects/GithubProjects/cpp-compiler/build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -87,9 +87,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/peko/Projects/GithubProjects/cpp-parser/build/CMakeFiles /Users/peko/Projects/GithubProjects/cpp-parser/build//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/peko/Projects/GithubProjects/cpp-compiler/build/CMakeFiles /Users/peko/Projects/GithubProjects/cpp-compiler/build//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/peko/Projects/GithubProjects/cpp-parser/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/peko/Projects/GithubProjects/cpp-compiler/build/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -128,6 +128,30 @@ Compiler: cmake_check_build_system
 Compiler/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/build
 .PHONY : Compiler/fast
+
+src/backend/llvm_generator.o: src/backend/llvm_generator.cpp.o
+.PHONY : src/backend/llvm_generator.o
+
+# target to build an object file
+src/backend/llvm_generator.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.o
+.PHONY : src/backend/llvm_generator.cpp.o
+
+src/backend/llvm_generator.i: src/backend/llvm_generator.cpp.i
+.PHONY : src/backend/llvm_generator.i
+
+# target to preprocess a source file
+src/backend/llvm_generator.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.i
+.PHONY : src/backend/llvm_generator.cpp.i
+
+src/backend/llvm_generator.s: src/backend/llvm_generator.cpp.s
+.PHONY : src/backend/llvm_generator.s
+
+# target to generate assembly for a file
+src/backend/llvm_generator.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.s
+.PHONY : src/backend/llvm_generator.cpp.s
 
 src/error/error.o: src/error/error.cpp.o
 .PHONY : src/error/error.o
@@ -225,6 +249,54 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/midend/symbol.o: src/midend/symbol.cpp.o
+.PHONY : src/midend/symbol.o
+
+# target to build an object file
+src/midend/symbol.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/midend/symbol.cpp.o
+.PHONY : src/midend/symbol.cpp.o
+
+src/midend/symbol.i: src/midend/symbol.cpp.i
+.PHONY : src/midend/symbol.i
+
+# target to preprocess a source file
+src/midend/symbol.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/midend/symbol.cpp.i
+.PHONY : src/midend/symbol.cpp.i
+
+src/midend/symbol.s: src/midend/symbol.cpp.s
+.PHONY : src/midend/symbol.s
+
+# target to generate assembly for a file
+src/midend/symbol.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/midend/symbol.cpp.s
+.PHONY : src/midend/symbol.cpp.s
+
+src/midend/visitor.o: src/midend/visitor.cpp.o
+.PHONY : src/midend/visitor.o
+
+# target to build an object file
+src/midend/visitor.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/midend/visitor.cpp.o
+.PHONY : src/midend/visitor.cpp.o
+
+src/midend/visitor.i: src/midend/visitor.cpp.i
+.PHONY : src/midend/visitor.i
+
+# target to preprocess a source file
+src/midend/visitor.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/midend/visitor.cpp.i
+.PHONY : src/midend/visitor.cpp.i
+
+src/midend/visitor.s: src/midend/visitor.cpp.s
+.PHONY : src/midend/visitor.s
+
+# target to generate assembly for a file
+src/midend/visitor.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/midend/visitor.cpp.s
+.PHONY : src/midend/visitor.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -234,6 +306,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... Compiler"
+	@echo "... src/backend/llvm_generator.o"
+	@echo "... src/backend/llvm_generator.i"
+	@echo "... src/backend/llvm_generator.s"
 	@echo "... src/error/error.o"
 	@echo "... src/error/error.i"
 	@echo "... src/error/error.s"
@@ -246,6 +321,12 @@ help:
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/midend/symbol.o"
+	@echo "... src/midend/symbol.i"
+	@echo "... src/midend/symbol.s"
+	@echo "... src/midend/visitor.o"
+	@echo "... src/midend/visitor.i"
+	@echo "... src/midend/visitor.s"
 .PHONY : help
 
 

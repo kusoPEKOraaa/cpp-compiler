@@ -9,7 +9,13 @@
    //   type-错误类型；
    //   info-错误附加信息
 void ErrorHandler::addError(int line, ErrorType type, const std::string& info) {
-    // 将错误信息封装为ErrorEntry结构体并添加到内部存储的错误列表中
+    // 避免重复记录相同行号与类型的错误
+    auto duplicate = std::find_if(errors.begin(), errors.end(), [&](const ErrorEntry& entry) {
+        return entry.line == line && entry.type == type && entry.info == info;
+    });
+    if (duplicate != errors.end()) {
+        return;
+    }
     errors.push_back(ErrorEntry{line, type, info});
 }
 

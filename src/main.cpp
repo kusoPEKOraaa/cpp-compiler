@@ -1,7 +1,10 @@
 #include "../include/lexer.h"
 #include "../include/parser.h"
-#include <iostream>
 #include <fstream>
+#include <iostream>
+
+#include "../include/backend/llvm_generator.h"
+#include "../include/midend/visitor.h"
 
 int main() {
     // 检查testfile.txt是否存在
@@ -27,9 +30,17 @@ int main() {
     Parser parser(lexer.getTokens(), errorHandler, "parser.txt");   
     parser.parse();
 
+    // 语义分析
+    midend::SemanticAnalyzer semanticAnalyzer(lexer.getTokens(), errorHandler);
+    semanticAnalyzer.analyze();
+    semanticAnalyzer.outputSymbols("symbol.txt");
+
     //如果存在错误，输出到error.txt
     if (errorHandler.hasErrors()) {
         errorHandler.outputErrors("error.txt");
+    } else {
+        backend::LLVMIRGenerator irGenerator(lexer.getTokens(), errorHandler);
+        irGenerator.generate("llvm_ir.txt");
     }
 
     return 0;

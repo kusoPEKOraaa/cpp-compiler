@@ -1,4 +1,6 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.o"
+  "CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.o.d"
   "CMakeFiles/Compiler.dir/src/error/error.cpp.o"
   "CMakeFiles/Compiler.dir/src/error/error.cpp.o.d"
   "CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o"
@@ -7,6 +9,10 @@ file(REMOVE_RECURSE
   "CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o.d"
   "CMakeFiles/Compiler.dir/src/main.cpp.o"
   "CMakeFiles/Compiler.dir/src/main.cpp.o.d"
+  "CMakeFiles/Compiler.dir/src/midend/symbol.cpp.o"
+  "CMakeFiles/Compiler.dir/src/midend/symbol.cpp.o.d"
+  "CMakeFiles/Compiler.dir/src/midend/visitor.cpp.o"
+  "CMakeFiles/Compiler.dir/src/midend/visitor.cpp.o.d"
   "Compiler"
   "Compiler.pdb"
 )

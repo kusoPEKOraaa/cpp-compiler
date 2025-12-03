@@ -1,7 +1,7 @@
 CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o: \
-  /Users/peko/Projects/GithubProjects/cpp-parser/src/frontend/lexer.cpp \
-  /Users/peko/Projects/GithubProjects/cpp-parser/src/frontend/../../include/lexer.h \
-  /Users/peko/Projects/GithubProjects/cpp-parser/src/frontend/../../include/token.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/frontend/lexer.cpp \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/frontend/../../include/lexer.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/frontend/../../include/token.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/max.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/comp.h \
@@ -660,8 +660,8 @@ CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/pstl.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/sample.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/bit \
-  /Users/peko/Projects/GithubProjects/cpp-parser/src/frontend/../../include/error.h \
-  /Users/peko/Projects/GithubProjects/cpp-parser/src/frontend/../../include/errorType.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/frontend/../../include/error.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/frontend/../../include/errorType.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/vector \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/comparison.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/lexicographical_compare_three_way.h \

@@ -53,10 +53,10 @@ RM = /opt/homebrew/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /Users/peko/Projects/GithubProjects/cpp-parser
+CMAKE_SOURCE_DIR = /Users/peko/Projects/GithubProjects/cpp-compiler
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /Users/peko/Projects/GithubProjects/cpp-parser/build
+CMAKE_BINARY_DIR = /Users/peko/Projects/GithubProjects/cpp-compiler/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/Compiler.dir/depend.make
@@ -72,79 +72,127 @@ include CMakeFiles/Compiler.dir/flags.make
 CMakeFiles/Compiler.dir/codegen:
 .PHONY : CMakeFiles/Compiler.dir/codegen
 
+CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.o: CMakeFiles/Compiler.dir/flags.make
+CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.o: /Users/peko/Projects/GithubProjects/cpp-compiler/src/backend/llvm_generator.cpp
+CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.o: CMakeFiles/Compiler.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/peko/Projects/GithubProjects/cpp-compiler/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.o -MF CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.o.d -o CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.o -c /Users/peko/Projects/GithubProjects/cpp-compiler/src/backend/llvm_generator.cpp
+
+CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/peko/Projects/GithubProjects/cpp-compiler/src/backend/llvm_generator.cpp > CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.i
+
+CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/peko/Projects/GithubProjects/cpp-compiler/src/backend/llvm_generator.cpp -o CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.s
+
 CMakeFiles/Compiler.dir/src/error/error.cpp.o: CMakeFiles/Compiler.dir/flags.make
-CMakeFiles/Compiler.dir/src/error/error.cpp.o: /Users/peko/Projects/GithubProjects/cpp-parser/src/error/error.cpp
+CMakeFiles/Compiler.dir/src/error/error.cpp.o: /Users/peko/Projects/GithubProjects/cpp-compiler/src/error/error.cpp
 CMakeFiles/Compiler.dir/src/error/error.cpp.o: CMakeFiles/Compiler.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/peko/Projects/GithubProjects/cpp-parser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/Compiler.dir/src/error/error.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Compiler.dir/src/error/error.cpp.o -MF CMakeFiles/Compiler.dir/src/error/error.cpp.o.d -o CMakeFiles/Compiler.dir/src/error/error.cpp.o -c /Users/peko/Projects/GithubProjects/cpp-parser/src/error/error.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/peko/Projects/GithubProjects/cpp-compiler/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/Compiler.dir/src/error/error.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Compiler.dir/src/error/error.cpp.o -MF CMakeFiles/Compiler.dir/src/error/error.cpp.o.d -o CMakeFiles/Compiler.dir/src/error/error.cpp.o -c /Users/peko/Projects/GithubProjects/cpp-compiler/src/error/error.cpp
 
 CMakeFiles/Compiler.dir/src/error/error.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Compiler.dir/src/error/error.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/peko/Projects/GithubProjects/cpp-parser/src/error/error.cpp > CMakeFiles/Compiler.dir/src/error/error.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/peko/Projects/GithubProjects/cpp-compiler/src/error/error.cpp > CMakeFiles/Compiler.dir/src/error/error.cpp.i
 
 CMakeFiles/Compiler.dir/src/error/error.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Compiler.dir/src/error/error.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/peko/Projects/GithubProjects/cpp-parser/src/error/error.cpp -o CMakeFiles/Compiler.dir/src/error/error.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/peko/Projects/GithubProjects/cpp-compiler/src/error/error.cpp -o CMakeFiles/Compiler.dir/src/error/error.cpp.s
 
 CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o: CMakeFiles/Compiler.dir/flags.make
-CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o: /Users/peko/Projects/GithubProjects/cpp-parser/src/frontend/lexer.cpp
+CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o: /Users/peko/Projects/GithubProjects/cpp-compiler/src/frontend/lexer.cpp
 CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o: CMakeFiles/Compiler.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/peko/Projects/GithubProjects/cpp-parser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o -MF CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o.d -o CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o -c /Users/peko/Projects/GithubProjects/cpp-parser/src/frontend/lexer.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/peko/Projects/GithubProjects/cpp-compiler/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o -MF CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o.d -o CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o -c /Users/peko/Projects/GithubProjects/cpp-compiler/src/frontend/lexer.cpp
 
 CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/peko/Projects/GithubProjects/cpp-parser/src/frontend/lexer.cpp > CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/peko/Projects/GithubProjects/cpp-compiler/src/frontend/lexer.cpp > CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.i
 
 CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/peko/Projects/GithubProjects/cpp-parser/src/frontend/lexer.cpp -o CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/peko/Projects/GithubProjects/cpp-compiler/src/frontend/lexer.cpp -o CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.s
 
 CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o: CMakeFiles/Compiler.dir/flags.make
-CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o: /Users/peko/Projects/GithubProjects/cpp-parser/src/frontend/parser.cpp
+CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o: /Users/peko/Projects/GithubProjects/cpp-compiler/src/frontend/parser.cpp
 CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o: CMakeFiles/Compiler.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/peko/Projects/GithubProjects/cpp-parser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o -MF CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o.d -o CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o -c /Users/peko/Projects/GithubProjects/cpp-parser/src/frontend/parser.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/peko/Projects/GithubProjects/cpp-compiler/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o -MF CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o.d -o CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o -c /Users/peko/Projects/GithubProjects/cpp-compiler/src/frontend/parser.cpp
 
 CMakeFiles/Compiler.dir/src/frontend/parser.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Compiler.dir/src/frontend/parser.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/peko/Projects/GithubProjects/cpp-parser/src/frontend/parser.cpp > CMakeFiles/Compiler.dir/src/frontend/parser.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/peko/Projects/GithubProjects/cpp-compiler/src/frontend/parser.cpp > CMakeFiles/Compiler.dir/src/frontend/parser.cpp.i
 
 CMakeFiles/Compiler.dir/src/frontend/parser.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Compiler.dir/src/frontend/parser.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/peko/Projects/GithubProjects/cpp-parser/src/frontend/parser.cpp -o CMakeFiles/Compiler.dir/src/frontend/parser.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/peko/Projects/GithubProjects/cpp-compiler/src/frontend/parser.cpp -o CMakeFiles/Compiler.dir/src/frontend/parser.cpp.s
 
 CMakeFiles/Compiler.dir/src/main.cpp.o: CMakeFiles/Compiler.dir/flags.make
-CMakeFiles/Compiler.dir/src/main.cpp.o: /Users/peko/Projects/GithubProjects/cpp-parser/src/main.cpp
+CMakeFiles/Compiler.dir/src/main.cpp.o: /Users/peko/Projects/GithubProjects/cpp-compiler/src/main.cpp
 CMakeFiles/Compiler.dir/src/main.cpp.o: CMakeFiles/Compiler.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/peko/Projects/GithubProjects/cpp-parser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/Compiler.dir/src/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Compiler.dir/src/main.cpp.o -MF CMakeFiles/Compiler.dir/src/main.cpp.o.d -o CMakeFiles/Compiler.dir/src/main.cpp.o -c /Users/peko/Projects/GithubProjects/cpp-parser/src/main.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/peko/Projects/GithubProjects/cpp-compiler/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/Compiler.dir/src/main.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Compiler.dir/src/main.cpp.o -MF CMakeFiles/Compiler.dir/src/main.cpp.o.d -o CMakeFiles/Compiler.dir/src/main.cpp.o -c /Users/peko/Projects/GithubProjects/cpp-compiler/src/main.cpp
 
 CMakeFiles/Compiler.dir/src/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Compiler.dir/src/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/peko/Projects/GithubProjects/cpp-parser/src/main.cpp > CMakeFiles/Compiler.dir/src/main.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/peko/Projects/GithubProjects/cpp-compiler/src/main.cpp > CMakeFiles/Compiler.dir/src/main.cpp.i
 
 CMakeFiles/Compiler.dir/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Compiler.dir/src/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/peko/Projects/GithubProjects/cpp-parser/src/main.cpp -o CMakeFiles/Compiler.dir/src/main.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/peko/Projects/GithubProjects/cpp-compiler/src/main.cpp -o CMakeFiles/Compiler.dir/src/main.cpp.s
+
+CMakeFiles/Compiler.dir/src/midend/symbol.cpp.o: CMakeFiles/Compiler.dir/flags.make
+CMakeFiles/Compiler.dir/src/midend/symbol.cpp.o: /Users/peko/Projects/GithubProjects/cpp-compiler/src/midend/symbol.cpp
+CMakeFiles/Compiler.dir/src/midend/symbol.cpp.o: CMakeFiles/Compiler.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/peko/Projects/GithubProjects/cpp-compiler/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/Compiler.dir/src/midend/symbol.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Compiler.dir/src/midend/symbol.cpp.o -MF CMakeFiles/Compiler.dir/src/midend/symbol.cpp.o.d -o CMakeFiles/Compiler.dir/src/midend/symbol.cpp.o -c /Users/peko/Projects/GithubProjects/cpp-compiler/src/midend/symbol.cpp
+
+CMakeFiles/Compiler.dir/src/midend/symbol.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Compiler.dir/src/midend/symbol.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/peko/Projects/GithubProjects/cpp-compiler/src/midend/symbol.cpp > CMakeFiles/Compiler.dir/src/midend/symbol.cpp.i
+
+CMakeFiles/Compiler.dir/src/midend/symbol.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Compiler.dir/src/midend/symbol.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/peko/Projects/GithubProjects/cpp-compiler/src/midend/symbol.cpp -o CMakeFiles/Compiler.dir/src/midend/symbol.cpp.s
+
+CMakeFiles/Compiler.dir/src/midend/visitor.cpp.o: CMakeFiles/Compiler.dir/flags.make
+CMakeFiles/Compiler.dir/src/midend/visitor.cpp.o: /Users/peko/Projects/GithubProjects/cpp-compiler/src/midend/visitor.cpp
+CMakeFiles/Compiler.dir/src/midend/visitor.cpp.o: CMakeFiles/Compiler.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/peko/Projects/GithubProjects/cpp-compiler/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/Compiler.dir/src/midend/visitor.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Compiler.dir/src/midend/visitor.cpp.o -MF CMakeFiles/Compiler.dir/src/midend/visitor.cpp.o.d -o CMakeFiles/Compiler.dir/src/midend/visitor.cpp.o -c /Users/peko/Projects/GithubProjects/cpp-compiler/src/midend/visitor.cpp
+
+CMakeFiles/Compiler.dir/src/midend/visitor.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Compiler.dir/src/midend/visitor.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/peko/Projects/GithubProjects/cpp-compiler/src/midend/visitor.cpp > CMakeFiles/Compiler.dir/src/midend/visitor.cpp.i
+
+CMakeFiles/Compiler.dir/src/midend/visitor.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Compiler.dir/src/midend/visitor.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/peko/Projects/GithubProjects/cpp-compiler/src/midend/visitor.cpp -o CMakeFiles/Compiler.dir/src/midend/visitor.cpp.s
 
 # Object files for target Compiler
 Compiler_OBJECTS = \
+"CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.o" \
 "CMakeFiles/Compiler.dir/src/error/error.cpp.o" \
 "CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o" \
 "CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o" \
-"CMakeFiles/Compiler.dir/src/main.cpp.o"
+"CMakeFiles/Compiler.dir/src/main.cpp.o" \
+"CMakeFiles/Compiler.dir/src/midend/symbol.cpp.o" \
+"CMakeFiles/Compiler.dir/src/midend/visitor.cpp.o"
 
 # External object files for target Compiler
 Compiler_EXTERNAL_OBJECTS =
 
+Compiler: CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.o
 Compiler: CMakeFiles/Compiler.dir/src/error/error.cpp.o
 Compiler: CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o
 Compiler: CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o
 Compiler: CMakeFiles/Compiler.dir/src/main.cpp.o
+Compiler: CMakeFiles/Compiler.dir/src/midend/symbol.cpp.o
+Compiler: CMakeFiles/Compiler.dir/src/midend/visitor.cpp.o
 Compiler: CMakeFiles/Compiler.dir/build.make
 Compiler: CMakeFiles/Compiler.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/peko/Projects/GithubProjects/cpp-parser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable Compiler"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/peko/Projects/GithubProjects/cpp-compiler/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable Compiler"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/Compiler.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -156,6 +204,6 @@ CMakeFiles/Compiler.dir/clean:
 .PHONY : CMakeFiles/Compiler.dir/clean
 
 CMakeFiles/Compiler.dir/depend:
-	cd /Users/peko/Projects/GithubProjects/cpp-parser/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /Users/peko/Projects/GithubProjects/cpp-parser /Users/peko/Projects/GithubProjects/cpp-parser /Users/peko/Projects/GithubProjects/cpp-parser/build /Users/peko/Projects/GithubProjects/cpp-parser/build /Users/peko/Projects/GithubProjects/cpp-parser/build/CMakeFiles/Compiler.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /Users/peko/Projects/GithubProjects/cpp-compiler/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /Users/peko/Projects/GithubProjects/cpp-compiler /Users/peko/Projects/GithubProjects/cpp-compiler /Users/peko/Projects/GithubProjects/cpp-compiler/build /Users/peko/Projects/GithubProjects/cpp-compiler/build /Users/peko/Projects/GithubProjects/cpp-compiler/build/CMakeFiles/Compiler.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/Compiler.dir/depend
 

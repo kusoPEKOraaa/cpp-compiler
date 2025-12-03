@@ -1,7 +1,7 @@
 CMakeFiles/Compiler.dir/src/main.cpp.o: \
-  /Users/peko/Projects/GithubProjects/cpp-parser/src/main.cpp \
-  /Users/peko/Projects/GithubProjects/cpp-parser/src/../include/lexer.h \
-  /Users/peko/Projects/GithubProjects/cpp-parser/src/../include/token.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/main.cpp \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/lexer.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/token.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/max.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/comp.h \
@@ -660,8 +660,8 @@ CMakeFiles/Compiler.dir/src/main.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/pstl.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/sample.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/bit \
-  /Users/peko/Projects/GithubProjects/cpp-parser/src/../include/error.h \
-  /Users/peko/Projects/GithubProjects/cpp-parser/src/../include/errorType.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/error.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/errorType.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/vector \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/comparison.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/lexicographical_compare_three_way.h \
@@ -813,5 +813,12 @@ CMakeFiles/Compiler.dir/src/main.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__filesystem/path_iterator.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__filesystem/recursive_directory_iterator.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__filesystem/u8path.h \
-  /Users/peko/Projects/GithubProjects/cpp-parser/src/../include/parser.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iostream
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/parser.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iostream \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/backend/llvm_generator.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/backend/../error.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/backend/../token.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/midend/visitor.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/midend/../error.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/midend/../token.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/midend/symbol.h

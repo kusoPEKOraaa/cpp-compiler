@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/Users/peko/Projects/GithubProjects/cpp-parser/include
+CXX_INCLUDES = -I/Users/peko/Projects/GithubProjects/cpp-compiler/include
 
 CXX_FLAGSarm64 = -std=gnu++17 -arch arm64 -Wall -Wextra -std=c++17
 
