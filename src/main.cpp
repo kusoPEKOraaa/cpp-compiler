@@ -4,6 +4,7 @@
 #include <iostream>
 
 #include "../include/backend/llvm_generator.h"
+#include "../include/backend/mips_generator.h"
 #include "../include/midend/visitor.h"
 
 int main() {
@@ -41,6 +42,9 @@ int main() {
     } else {
         backend::LLVMIRGenerator irGenerator(lexer.getTokens(), errorHandler);
         irGenerator.generate("llvm_ir.txt");
+
+        backend::MIPSGenerator mipsGenerator;
+        mipsGenerator.generate("llvm_ir.txt", "mips.txt");
     }
 
     return 0;

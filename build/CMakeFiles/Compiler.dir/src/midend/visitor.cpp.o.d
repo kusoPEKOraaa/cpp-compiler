@@ -754,6 +754,7 @@ CMakeFiles/Compiler.dir/src/midend/visitor.cpp.o: \
   /Users/peko/Projects/GithubProjects/cpp-compiler/src/midend/../../include/midend/../error.h \
   /Users/peko/Projects/GithubProjects/cpp-compiler/src/midend/../../include/midend/../errorType.h \
   /Users/peko/Projects/GithubProjects/cpp-compiler/src/midend/../../include/midend/../token.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/midend/../../include/errorType.h \
   /Users/peko/Projects/GithubProjects/cpp-compiler/src/midend/../../include/midend/symbol.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/unordered_map \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__functional/is_transparent.h \
@@ -762,5 +763,4 @@ CMakeFiles/Compiler.dir/src/midend/visitor.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/remove_const_ref.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/erase_if_container.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/ranges_iterator_traits.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__node_handle \
-  /Users/peko/Projects/GithubProjects/cpp-compiler/src/midend/../../include/errorType.h
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__node_handle

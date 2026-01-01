@@ -129,6 +129,30 @@ Compiler/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/build
 .PHONY : Compiler/fast
 
+src/backend/ir_module.o: src/backend/ir_module.cpp.o
+.PHONY : src/backend/ir_module.o
+
+# target to build an object file
+src/backend/ir_module.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/backend/ir_module.cpp.o
+.PHONY : src/backend/ir_module.cpp.o
+
+src/backend/ir_module.i: src/backend/ir_module.cpp.i
+.PHONY : src/backend/ir_module.i
+
+# target to preprocess a source file
+src/backend/ir_module.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/backend/ir_module.cpp.i
+.PHONY : src/backend/ir_module.cpp.i
+
+src/backend/ir_module.s: src/backend/ir_module.cpp.s
+.PHONY : src/backend/ir_module.s
+
+# target to generate assembly for a file
+src/backend/ir_module.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/backend/ir_module.cpp.s
+.PHONY : src/backend/ir_module.cpp.s
+
 src/backend/llvm_generator.o: src/backend/llvm_generator.cpp.o
 .PHONY : src/backend/llvm_generator.o
 
@@ -152,6 +176,54 @@ src/backend/llvm_generator.s: src/backend/llvm_generator.cpp.s
 src/backend/llvm_generator.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.s
 .PHONY : src/backend/llvm_generator.cpp.s
+
+src/backend/mips_generator.o: src/backend/mips_generator.cpp.o
+.PHONY : src/backend/mips_generator.o
+
+# target to build an object file
+src/backend/mips_generator.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/backend/mips_generator.cpp.o
+.PHONY : src/backend/mips_generator.cpp.o
+
+src/backend/mips_generator.i: src/backend/mips_generator.cpp.i
+.PHONY : src/backend/mips_generator.i
+
+# target to preprocess a source file
+src/backend/mips_generator.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/backend/mips_generator.cpp.i
+.PHONY : src/backend/mips_generator.cpp.i
+
+src/backend/mips_generator.s: src/backend/mips_generator.cpp.s
+.PHONY : src/backend/mips_generator.s
+
+# target to generate assembly for a file
+src/backend/mips_generator.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/backend/mips_generator.cpp.s
+.PHONY : src/backend/mips_generator.cpp.s
+
+src/backend/optimization_options.o: src/backend/optimization_options.cpp.o
+.PHONY : src/backend/optimization_options.o
+
+# target to build an object file
+src/backend/optimization_options.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/backend/optimization_options.cpp.o
+.PHONY : src/backend/optimization_options.cpp.o
+
+src/backend/optimization_options.i: src/backend/optimization_options.cpp.i
+.PHONY : src/backend/optimization_options.i
+
+# target to preprocess a source file
+src/backend/optimization_options.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/backend/optimization_options.cpp.i
+.PHONY : src/backend/optimization_options.cpp.i
+
+src/backend/optimization_options.s: src/backend/optimization_options.cpp.s
+.PHONY : src/backend/optimization_options.s
+
+# target to generate assembly for a file
+src/backend/optimization_options.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Compiler.dir/build.make CMakeFiles/Compiler.dir/src/backend/optimization_options.cpp.s
+.PHONY : src/backend/optimization_options.cpp.s
 
 src/error/error.o: src/error/error.cpp.o
 .PHONY : src/error/error.o
@@ -306,9 +378,18 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... Compiler"
+	@echo "... src/backend/ir_module.o"
+	@echo "... src/backend/ir_module.i"
+	@echo "... src/backend/ir_module.s"
 	@echo "... src/backend/llvm_generator.o"
 	@echo "... src/backend/llvm_generator.i"
 	@echo "... src/backend/llvm_generator.s"
+	@echo "... src/backend/mips_generator.o"
+	@echo "... src/backend/mips_generator.i"
+	@echo "... src/backend/mips_generator.s"
+	@echo "... src/backend/optimization_options.o"
+	@echo "... src/backend/optimization_options.i"
+	@echo "... src/backend/optimization_options.s"
 	@echo "... src/error/error.o"
 	@echo "... src/error/error.i"
 	@echo "... src/error/error.s"

@@ -818,7 +818,7 @@ CMakeFiles/Compiler.dir/src/main.cpp.o: \
   /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/backend/llvm_generator.h \
   /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/backend/../error.h \
   /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/backend/../token.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/backend/mips_generator.h \
   /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/midend/visitor.h \
   /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/midend/../error.h \
-  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/midend/../token.h \
-  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/midend/symbol.h
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/midend/../token.h

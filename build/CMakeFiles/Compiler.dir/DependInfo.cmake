@@ -8,7 +8,10 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/Users/peko/Projects/GithubProjects/cpp-compiler/src/backend/ir_module.cpp" "CMakeFiles/Compiler.dir/src/backend/ir_module.cpp.o" "gcc" "CMakeFiles/Compiler.dir/src/backend/ir_module.cpp.o.d"
   "/Users/peko/Projects/GithubProjects/cpp-compiler/src/backend/llvm_generator.cpp" "CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.o" "gcc" "CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.o.d"
+  "/Users/peko/Projects/GithubProjects/cpp-compiler/src/backend/mips_generator.cpp" "CMakeFiles/Compiler.dir/src/backend/mips_generator.cpp.o" "gcc" "CMakeFiles/Compiler.dir/src/backend/mips_generator.cpp.o.d"
+  "/Users/peko/Projects/GithubProjects/cpp-compiler/src/backend/optimization_options.cpp" "CMakeFiles/Compiler.dir/src/backend/optimization_options.cpp.o" "gcc" "CMakeFiles/Compiler.dir/src/backend/optimization_options.cpp.o.d"
   "/Users/peko/Projects/GithubProjects/cpp-compiler/src/error/error.cpp" "CMakeFiles/Compiler.dir/src/error/error.cpp.o" "gcc" "CMakeFiles/Compiler.dir/src/error/error.cpp.o.d"
   "/Users/peko/Projects/GithubProjects/cpp-compiler/src/frontend/lexer.cpp" "CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o" "gcc" "CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o.d"
   "/Users/peko/Projects/GithubProjects/cpp-compiler/src/frontend/parser.cpp" "CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o" "gcc" "CMakeFiles/Compiler.dir/src/frontend/parser.cpp.o.d"

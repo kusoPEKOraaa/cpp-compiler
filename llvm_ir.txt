@@ -6,184 +6,103 @@ declare void @putint(i32)
 declare void @putch(i32)
 declare void @putstr(i8*)
 
-@g_default = global i32 0
-@g_var = global i32 20
-@G_CON1 = global i32 203
-@G_CON2 = global i32 1
-@G_CON3 = global i32 2
-@G_CON4 = global i32 3
-@G_CON_ARR = global [4 x i32] [i32 4, i32 3, i32 2, i32 1]
-@g_arr = global [10 x i32] [i32 2, i32 3, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0]
-@.static.map.map_cnt.1 = internal global i32 0
+@i = global i32 0
+@ii = global i32 0
 
-@.str0 = private unnamed_addr constant [12 x i8] c"error: n = \00"
-@.str1 = private unnamed_addr constant [6 x i8] c" < 0\0A\00"
-@.str2 = private unnamed_addr constant [13 x i8] c"meow~ meow~\0A\00"
-@.str3 = private unnamed_addr constant [10 x i8] c"23371015\0A\00"
-@.str4 = private unnamed_addr constant [2 x i8] c"\0A\00"
-@.str5 = private unnamed_addr constant [4 x i8] c"   \00"
-@.str6 = private unnamed_addr constant [3 x i8] c"x\0A\00"
-@.str7 = private unnamed_addr constant [2 x i8] c"\0A\00"
-@.str8 = private unnamed_addr constant [2 x i8] c"\0A\00"
-@.str9 = private unnamed_addr constant [2 x i8] c"\0A\00"
-@.str10 = private unnamed_addr constant [2 x i8] c"\0A\00"
-@.str11 = private unnamed_addr constant [16 x i8] c"test finished!\0A\00"
+@.str0 = private unnamed_addr constant [6 x i8] c"crsb\0A\00"
+@.str1 = private unnamed_addr constant [7 x i8] c" crsb\0A\00"
+@.str2 = private unnamed_addr constant [7 x i8] c" crsb\0A\00"
+@.str3 = private unnamed_addr constant [2 x i8] c" \00"
+@.str4 = private unnamed_addr constant [7 x i8] c" crsb\0A\00"
+@.str5 = private unnamed_addr constant [2 x i8] c" \00"
+@.str6 = private unnamed_addr constant [7 x i8] c" crsb\0A\00"
+@.str7 = private unnamed_addr constant [10 x i8] c"22373340\0A\00"
+@.str8 = private unnamed_addr constant [16 x i8] c"if 1 condition\0A\00"
+@.str9 = private unnamed_addr constant [16 x i8] c"if 1 condition\0A\00"
+@.str10 = private unnamed_addr constant [11 x i8] c"if 1 else\0A\00"
+@.str11 = private unnamed_addr constant [16 x i8] c"if 1 condition\0A\00"
+@.str12 = private unnamed_addr constant [11 x i8] c"if 1 else\0A\00"
+@.str13 = private unnamed_addr constant [16 x i8] c"if 1 condition\0A\00"
+@.str14 = private unnamed_addr constant [11 x i8] c"if 1 else\0A\00"
+@.str15 = private unnamed_addr constant [16 x i8] c"if 1 condition\0A\00"
+@.str16 = private unnamed_addr constant [11 x i8] c"if 1 else\0A\00"
+@.str17 = private unnamed_addr constant [16 x i8] c"if 1 condition\0A\00"
+@.str18 = private unnamed_addr constant [11 x i8] c"if 1 else\0A\00"
+@.str19 = private unnamed_addr constant [15 x i8] c"continue test\0A\00"
+@.str20 = private unnamed_addr constant [5 x i8] c"The \00"
+@.str21 = private unnamed_addr constant [15 x i8] c" time run for\0A\00"
+@.str22 = private unnamed_addr constant [12 x i8] c"break test\0A\00"
+@.str23 = private unnamed_addr constant [22 x i8] c"test fot const array:\00"
+@.str24 = private unnamed_addr constant [2 x i8] c" \00"
+@.str25 = private unnamed_addr constant [2 x i8] c" \00"
+@.str26 = private unnamed_addr constant [2 x i8] c"\0A\00"
 
-define i32 @factorial(i32 %arg0) {
+define void @func1() {
+entry:
+  %t1 = getelementptr inbounds [6 x i8], [6 x i8]* @.str0, i64 0, i64 0
+  call void @putstr(i8* %t1)
+  ret void
+}
+
+define i32 @func2(i32 %arg0) {
 entry:
   %t1 = alloca i32
   store i32 %arg0, i32* %t1
   %t2 = alloca i32
   store i32 0, i32* %t2
   %t3 = load i32, i32* %t1
-  %t4 = icmp slt i32 %t3, 0
-  br i1 %t4, label %if.then1, label %if.else2
-if.then1:
+  call void @putint(i32 %t3)
+  %t4 = getelementptr inbounds [7 x i8], [7 x i8]* @.str1, i64 0, i64 0
+  call void @putstr(i8* %t4)
   %t5 = load i32, i32* %t1
-  %t6 = getelementptr inbounds [12 x i8], [12 x i8]* @.str0, i64 0, i64 0
-  call void @putstr(i8* %t6)
-  call void @putint(i32 %t5)
-  %t7 = getelementptr inbounds [6 x i8], [6 x i8]* @.str1, i64 0, i64 0
-  call void @putstr(i8* %t7)
-  store i32 0, i32* %t2
-  ret i32 0
-if.else2:
-  br label %if.end3
-if.end3:
-  %t8 = load i32, i32* %t1
-  %t9 = icmp eq i32 %t8, 0
-  br i1 %t9, label %if.then4, label %if.else5
-if.then4:
-  store i32 1, i32* %t2
-  ret i32 1
-if.else5:
-  br label %if.end6
-if.end6:
-  %t10 = load i32, i32* %t1
-  %t11 = load i32, i32* %t1
-  %t12 = sub i32 %t11, 1
-  %t13 = call i32 @factorial(i32 %t12)
-  %t14 = mul i32 %t10, %t13
-  store i32 %t14, i32* %t2
-  ret i32 %t14
+  store i32 %t5, i32* %t2
+  ret i32 %t5
 }
 
-define void @swap0(i32* %arg0, i32* %arg1) {
+define void @func3(i32* %arg0) {
 entry:
-  %t1 = alloca i32
-  %t2 = getelementptr inbounds i32, i32* %arg0, i32 0
-  %t3 = load i32, i32* %t2
-  store i32 %t3, i32* %t1
-  %t4 = getelementptr inbounds i32, i32* %arg0, i32 0
-  %t5 = getelementptr inbounds i32, i32* %arg1, i32 0
-  %t6 = load i32, i32* %t5
-  store i32 %t6, i32* %t4
-  %t7 = getelementptr inbounds i32, i32* %arg1, i32 0
-  %t8 = load i32, i32* %t1
-  store i32 %t8, i32* %t7
+  %t1 = getelementptr inbounds i32, i32* %arg0, i32 0
+  %t2 = load i32, i32* %t1
+  call void @putint(i32 %t2)
+  %t3 = getelementptr inbounds [7 x i8], [7 x i8]* @.str2, i64 0, i64 0
+  call void @putstr(i8* %t3)
   ret void
 }
 
-define i32 @copyEven(i32* %arg0, i32* %arg1, i32 %arg2) {
-entry:
-  %t1 = alloca i32
-  store i32 %arg2, i32* %t1
-  %t2 = alloca i32
-  store i32 0, i32* %t2
-  %t3 = alloca i32
-  %t4 = alloca i32
-  store i32 0, i32* %t3
-  store i32 0, i32* %t4
-  store i32 0, i32* %t4
-  br label %for.cond1
-for.cond1:
-  %t5 = load i32, i32* %t4
-  %t6 = load i32, i32* %t1
-  %t7 = icmp slt i32 %t5, %t6
-  br i1 %t7, label %for.body2, label %for.end4
-for.body2:
-  %t10 = load i32, i32* %t4
-  %t11 = getelementptr inbounds i32, i32* %arg1, i32 %t10
-  %t12 = load i32, i32* %t11
-  %t13 = srem i32 %t12, 2
-  %t14 = icmp eq i32 %t13, 0
-  br i1 %t14, label %if.then5, label %if.else6
-if.then5:
-  %t15 = load i32, i32* %t4
-  %t16 = getelementptr inbounds i32, i32* %arg0, i32 %t15
-  %t17 = load i32, i32* %t4
-  %t18 = getelementptr inbounds i32, i32* %arg1, i32 %t17
-  %t19 = load i32, i32* %t18
-  store i32 %t19, i32* %t16
-  %t20 = load i32, i32* %t3
-  %t21 = add i32 %t20, 1
-  store i32 %t21, i32* %t3
-  br label %if.end7
-if.else6:
-  br label %if.end7
-if.end7:
-  br label %for.step3
-for.step3:
-  %t8 = load i32, i32* %t4
-  %t9 = add i32 %t8, 1
-  store i32 %t9, i32* %t4
-  br label %for.cond1
-for.end4:
-  %t22 = load i32, i32* %t3
-  store i32 %t22, i32* %t2
-  ret i32 %t22
-}
-
-define i32 @map(i32 %arg0) {
+define i32 @func4(i32 %arg0, i32 %arg1) {
 entry:
   %t1 = alloca i32
   store i32 %arg0, i32* %t1
   %t2 = alloca i32
-  store i32 0, i32* %t2
-  %t3 = load i32, i32* @.static.map.map_cnt.1
-  %t4 = add i32 %t3, 1
-  store i32 %t4, i32* @.static.map.map_cnt.1
-  %t5 = load i32, i32* %t1
-  %t6 = add i32 31, %t5
-  %t7 = load i32, i32* @.static.map.map_cnt.1
-  %t8 = add i32 %t6, %t7
-  %t9 = mul i32 %t8, 5
-  %t10 = srem i32 %t9, 17
-  store i32 %t10, i32* %t2
-  ret i32 %t10
+  store i32 %arg1, i32* %t2
+  %t3 = alloca i32
+  store i32 0, i32* %t3
+  %t4 = load i32, i32* %t1
+  %t5 = load i32, i32* %t2
+  call void @putint(i32 %t4)
+  %t6 = getelementptr inbounds [2 x i8], [2 x i8]* @.str3, i64 0, i64 0
+  call void @putstr(i8* %t6)
+  call void @putint(i32 %t5)
+  %t7 = getelementptr inbounds [7 x i8], [7 x i8]* @.str4, i64 0, i64 0
+  call void @putstr(i8* %t7)
+  %t8 = load i32, i32* %t2
+  store i32 %t8, i32* %t3
+  ret i32 %t8
 }
 
-define void @meow() {
-entry:
-  %t1 = getelementptr inbounds [13 x i8], [13 x i8]* @.str2, i64 0, i64 0
-  call void @putstr(i8* %t1)
-  ret void
-}
-
-define void @getArr(i32* %arg0, i32 %arg1) {
+define void @func5(i32* %arg0, i32 %arg1) {
 entry:
   %t1 = alloca i32
   store i32 %arg1, i32* %t1
-  %t2 = alloca i32
-  store i32 0, i32* %t2
-  br label %for.cond1
-for.cond1:
+  %t2 = getelementptr inbounds i32, i32* %arg0, i32 0
   %t3 = load i32, i32* %t2
   %t4 = load i32, i32* %t1
-  %t5 = icmp slt i32 %t3, %t4
-  br i1 %t5, label %for.body2, label %for.end4
-for.body2:
-  %t8 = load i32, i32* %t2
-  %t9 = getelementptr inbounds i32, i32* %arg0, i32 %t8
-  %t10 = call i32 @getint()
-  store i32 %t10, i32* %t9
-  br label %for.step3
-for.step3:
-  %t6 = load i32, i32* %t2
-  %t7 = add i32 %t6, 1
-  store i32 %t7, i32* %t2
-  br label %for.cond1
-for.end4:
+  call void @putint(i32 %t3)
+  %t5 = getelementptr inbounds [2 x i8], [2 x i8]* @.str5, i64 0, i64 0
+  call void @putstr(i8* %t5)
+  call void @putint(i32 %t4)
+  %t6 = getelementptr inbounds [7 x i8], [7 x i8]* @.str6, i64 0, i64 0
+  call void @putstr(i8* %t6)
   ret void
 }
 
@@ -191,232 +110,263 @@ define i32 @main() {
 entry:
   %t1 = alloca i32
   store i32 0, i32* %t1
-  %t3 = alloca i32
-  %t4 = alloca i32
-  %t5 = alloca i32
-  %t6 = alloca [5 x i32]
-  %t7 = alloca [1 x i32]
-  %t30 = alloca i32
-  %t37 = alloca i32
-  %t38 = alloca i32
   %t39 = alloca i32
-  %t2 = getelementptr inbounds [10 x i8], [10 x i8]* @.str3, i64 0, i64 0
+  %t40 = alloca i32
+  %t41 = alloca i32
+  %t42 = alloca i32
+  %t43 = alloca i32
+  %t44 = alloca i32
+  %t45 = alloca [5 x i32]
+  %t56 = alloca [5 x i32]
+  %t66 = alloca [6 x i32]
+  %t80 = alloca i32
+  %t81 = alloca i32
+  %t82 = alloca i32
+  %t83 = alloca i32
+  %t84 = alloca i32
+  %t85 = alloca i32
+  %t86 = alloca [5 x i32]
+  %t97 = alloca [5 x i32]
+  %t2 = getelementptr inbounds [10 x i8], [10 x i8]* @.str7, i64 0, i64 0
   call void @putstr(i8* %t2)
-  store i32 6, i32* %t5
-  %t8 = getelementptr inbounds [1 x i32], [1 x i32]* %t7, i32 0, i32 0
-  store i32 0, i32* %t8
-  %t9 = call i32 @getint()
-  %t10 = getelementptr inbounds [1 x i32], [1 x i32]* %t7, i32 0, i32 0
-  store i32 %t9, i32* %t10
-  %t11 = getelementptr inbounds [5 x i32], [5 x i32]* %t6, i32 0, i32 0
-  call void @getArr(i32* %t11, i32 3)
-  %t12 = getelementptr inbounds [5 x i32], [5 x i32]* %t6, i32 0, i32 0
-  %t13 = getelementptr inbounds [1 x i32], [1 x i32]* %t7, i32 0, i32 0
-  call void @swap0(i32* %t12, i32* %t13)
-  call void @meow()
-  store i32 -1, i32* %t3
-  %t14 = load i32, i32* %t3
-  %t15 = call i32 @factorial(i32 %t14)
-  store i32 %t15, i32* %t4
-  %t16 = load i32, i32* %t5
-  %t17 = call i32 @factorial(i32 %t16)
-  %t18 = call i32 @map(i32 %t17)
-  call void @putint(i32 %t18)
-  %t19 = getelementptr inbounds [2 x i8], [2 x i8]* @.str4, i64 0, i64 0
-  call void @putstr(i8* %t19)
-  %t20 = getelementptr inbounds [5 x i32], [5 x i32]* %t6, i32 0, i32 0
-  %t21 = load i32, i32* %t20
-  %t22 = call i32 @map(i32 %t21)
-  %t23 = getelementptr inbounds [4 x i8], [4 x i8]* @.str5, i64 0, i64 0
-  call void @putstr(i8* %t23)
-  call void @putint(i32 %t22)
-  %t24 = getelementptr inbounds [3 x i8], [3 x i8]* @.str6, i64 0, i64 0
-  call void @putstr(i8* %t24)
-  %t25 = getelementptr inbounds [5 x i32], [5 x i32]* %t6, i32 0, i32 0
-  %t26 = getelementptr inbounds [10 x i32], [10 x i32]* @g_arr, i32 0, i32 0
-  %t27 = call i32 @copyEven(i32* %t25, i32* %t26, i32 5)
-  %t28 = call i32 @map(i32 %t27)
-  call void @putint(i32 %t28)
-  %t29 = getelementptr inbounds [2 x i8], [2 x i8]* @.str7, i64 0, i64 0
-  call void @putstr(i8* %t29)
-  store i32 0, i32* %t30
-  br label %for.cond1
-for.cond1:
-  %t31 = load i32, i32* %t30
-  %t32 = icmp slt i32 %t31, 1
-  br i1 %t32, label %for.body2, label %for.end4
-for.body2:
-  %t35 = load i32, i32* %t30
-  call void @putint(i32 %t35)
-  %t36 = getelementptr inbounds [2 x i8], [2 x i8]* @.str8, i64 0, i64 0
-  call void @putstr(i8* %t36)
-  br label %for.step3
-for.step3:
-  %t33 = load i32, i32* %t30
-  %t34 = add i32 %t33, 1
-  store i32 %t34, i32* %t30
-  br label %for.cond1
-for.end4:
-  store i32 0, i32* %t37
-  store i32 0, i32* %t38
-  store i32 1, i32* %t39
-  br label %for.cond5
-for.cond5:
-  %t40 = load i32, i32* %t38
-  %t41 = icmp slt i32 %t40, 2
-  br i1 %t41, label %for.body6, label %for.end8
-for.body6:
-  %t44 = load i32, i32* %t37
-  %t45 = add i32 %t44, 1
-  store i32 %t45, i32* %t37
-  br label %for.step7
-for.step7:
-  %t42 = load i32, i32* %t38
-  %t43 = add i32 %t42, 2
-  store i32 %t43, i32* %t38
-  br label %for.cond5
-for.end8:
-  store i32 0, i32* %t38
-  store i32 1, i32* %t39
-  br label %for.cond9
-for.cond9:
-  br label %for.body10
-for.body10:
-  %t48 = load i32, i32* %t38
-  %t49 = icmp sge i32 %t48, 5
-  br i1 %t49, label %if.then13, label %if.else14
+  store i32 1, i32* @i
+  %t3 = load i32, i32* @i
+  %t4 = icmp eq i32 %t3, 1
+  br i1 %t4, label %if.then1, label %if.else2
+if.then1:
+  %t5 = getelementptr inbounds [16 x i8], [16 x i8]* @.str8, i64 0, i64 0
+  call void @putstr(i8* %t5)
+  br label %if.end3
+if.else2:
+  br label %if.end3
+if.end3:
+  %t6 = load i32, i32* @i
+  %t7 = icmp sge i32 %t6, 1
+  br i1 %t7, label %if.then4, label %if.else5
+if.then4:
+  %t8 = getelementptr inbounds [16 x i8], [16 x i8]* @.str9, i64 0, i64 0
+  call void @putstr(i8* %t8)
+  br label %if.end6
+if.else5:
+  %t9 = getelementptr inbounds [11 x i8], [11 x i8]* @.str10, i64 0, i64 0
+  call void @putstr(i8* %t9)
+  br label %if.end6
+if.end6:
+  %t10 = load i32, i32* @i
+  %t11 = icmp sle i32 %t10, 1
+  br i1 %t11, label %if.then7, label %if.else8
+if.then7:
+  %t12 = getelementptr inbounds [16 x i8], [16 x i8]* @.str11, i64 0, i64 0
+  call void @putstr(i8* %t12)
+  br label %if.end9
+if.else8:
+  %t13 = getelementptr inbounds [11 x i8], [11 x i8]* @.str12, i64 0, i64 0
+  call void @putstr(i8* %t13)
+  br label %if.end9
+if.end9:
+  %t14 = load i32, i32* @i
+  %t15 = icmp ne i32 %t14, 1
+  br i1 %t15, label %if.then10, label %if.else11
+if.then10:
+  %t16 = getelementptr inbounds [16 x i8], [16 x i8]* @.str13, i64 0, i64 0
+  call void @putstr(i8* %t16)
+  br label %if.end12
+if.else11:
+  %t17 = getelementptr inbounds [11 x i8], [11 x i8]* @.str14, i64 0, i64 0
+  call void @putstr(i8* %t17)
+  br label %if.end12
+if.end12:
+  %t18 = load i32, i32* @i
+  %t19 = icmp slt i32 %t18, 1
+  br i1 %t19, label %if.then13, label %if.else14
 if.then13:
-  br label %for.end12
+  %t20 = getelementptr inbounds [16 x i8], [16 x i8]* @.str15, i64 0, i64 0
+  call void @putstr(i8* %t20)
+  br label %if.end15
 if.else14:
-  %t50 = load i32, i32* %t38
-  %t51 = icmp eq i32 %t50, 2
-  br i1 %t51, label %if.then16, label %if.else17
-if.then16:
-  br label %for.step11
-if.else17:
-  %t52 = load i32, i32* %t37
-  %t53 = add i32 %t52, 2
-  store i32 %t53, i32* %t37
-  br label %if.end18
-if.end18:
+  %t21 = getelementptr inbounds [11 x i8], [11 x i8]* @.str16, i64 0, i64 0
+  call void @putstr(i8* %t21)
   br label %if.end15
 if.end15:
-  br label %for.step11
-for.step11:
-  %t46 = load i32, i32* %t38
-  %t47 = add i32 %t46, 1
-  store i32 %t47, i32* %t38
-  br label %for.cond9
-for.end12:
-  store i32 0, i32* %t38
+  %t22 = load i32, i32* @i
+  %t23 = icmp sgt i32 %t22, 1
+  br i1 %t23, label %if.then16, label %if.else17
+if.then16:
+  %t24 = getelementptr inbounds [16 x i8], [16 x i8]* @.str17, i64 0, i64 0
+  call void @putstr(i8* %t24)
+  br label %if.end18
+if.else17:
+  %t25 = getelementptr inbounds [11 x i8], [11 x i8]* @.str18, i64 0, i64 0
+  call void @putstr(i8* %t25)
+  br label %if.end18
+if.end18:
+  store i32 0, i32* @i
   br label %for.cond19
 for.cond19:
-  %t54 = load i32, i32* %t38
-  %t55 = icmp slt i32 %t54, 3
-  br i1 %t55, label %for.body20, label %for.end22
+  %t26 = load i32, i32* @i
+  %t27 = icmp slt i32 %t26, 10
+  br i1 %t27, label %for.body20, label %for.end22
 for.body20:
-  %t56 = load i32, i32* %t38
-  %t57 = add i32 %t56, 1
-  store i32 %t57, i32* %t38
-  %t58 = load i32, i32* %t37
-  %t59 = add i32 %t58, 1
-  store i32 %t59, i32* %t37
+  %t30 = load i32, i32* @i
+  %t31 = icmp eq i32 %t30, 0
+  br i1 %t31, label %if.then23, label %if.else24
+if.then23:
+  %t32 = getelementptr inbounds [15 x i8], [15 x i8]* @.str19, i64 0, i64 0
+  call void @putstr(i8* %t32)
+  br label %for.step21
+if.else24:
+  br label %if.end25
+if.end25:
+  %t33 = load i32, i32* @i
+  %t34 = getelementptr inbounds [5 x i8], [5 x i8]* @.str20, i64 0, i64 0
+  call void @putstr(i8* %t34)
+  call void @putint(i32 %t33)
+  %t35 = getelementptr inbounds [15 x i8], [15 x i8]* @.str21, i64 0, i64 0
+  call void @putstr(i8* %t35)
+  %t36 = load i32, i32* @i
+  %t37 = icmp eq i32 %t36, 9
+  br i1 %t37, label %if.then26, label %if.else27
+if.then26:
+  %t38 = getelementptr inbounds [12 x i8], [12 x i8]* @.str22, i64 0, i64 0
+  call void @putstr(i8* %t38)
+  br label %for.end22
+if.else27:
+  br label %if.end28
+if.end28:
   br label %for.step21
 for.step21:
+  %t28 = load i32, i32* @i
+  %t29 = add i32 %t28, 1
+  store i32 %t29, i32* @i
   br label %for.cond19
 for.end22:
-  store i32 0, i32* %t38
-  br label %for.cond23
-for.cond23:
-  br label %for.body24
-for.body24:
-  %t60 = load i32, i32* %t38
-  %t61 = icmp sge i32 %t60, 2
-  br i1 %t61, label %if.then27, label %if.else28
-if.then27:
-  br label %for.end26
-if.else28:
-  br label %if.end29
-if.end29:
-  %t62 = load i32, i32* %t37
-  %t63 = add i32 %t62, 1
-  store i32 %t63, i32* %t37
-  %t64 = load i32, i32* %t38
-  %t65 = add i32 %t64, 1
-  store i32 %t65, i32* %t38
-  br label %for.step25
-for.step25:
-  br label %for.cond23
-for.end26:
-  br label %for.cond30
-for.cond30:
-  %t66 = load i32, i32* %t38
-  %t67 = icmp sle i32 %t66, 1
-  br i1 %t67, label %for.body31, label %for.end33
-for.body31:
-  %t68 = load i32, i32* %t37
-  %t69 = add i32 %t68, 1
-  store i32 %t69, i32* %t37
-  br label %for.step32
-for.step32:
-  br label %for.cond30
-for.end33:
-  br label %for.cond34
-for.cond34:
-  br label %for.body35
-for.body35:
-  %t72 = load i32, i32* %t38
-  %t73 = icmp sge i32 %t72, 5
-  br i1 %t73, label %if.then38, label %if.else39
-if.then38:
-  br label %for.end37
-if.else39:
-  br label %if.end40
-if.end40:
-  %t74 = load i32, i32* %t37
-  %t75 = add i32 %t74, 1
-  store i32 %t75, i32* %t37
-  br label %for.step36
-for.step36:
-  %t70 = load i32, i32* %t38
-  %t71 = add i32 %t70, 1
-  store i32 %t71, i32* %t38
-  br label %for.cond34
-for.end37:
-  store i32 0, i32* %t38
-  br label %for.cond41
-for.cond41:
-  br label %for.body42
-for.body42:
-  %t76 = load i32, i32* %t37
-  %t77 = add i32 %t76, 1
-  store i32 %t77, i32* %t37
-  %t78 = load i32, i32* %t38
-  %t79 = icmp sgt i32 %t78, 10
-  br i1 %t79, label %if.then45, label %if.else46
-if.then45:
-  br label %for.end44
-if.else46:
-  br label %if.end47
-if.end47:
-  %t80 = load i32, i32* %t38
-  %t81 = add i32 %t80, 1
-  store i32 %t81, i32* %t38
-  br label %for.step43
-for.step43:
-  br label %for.cond41
-for.end44:
-  %t82 = load i32, i32* %t37
-  %t83 = call i32 @map(i32 %t82)
-  call void @putint(i32 %t83)
-  %t84 = getelementptr inbounds [2 x i8], [2 x i8]* @.str9, i64 0, i64 0
-  call void @putstr(i8* %t84)
-  %t85 = load i32, i32* @g_default
-  call void @putint(i32 %t85)
-  %t86 = getelementptr inbounds [2 x i8], [2 x i8]* @.str10, i64 0, i64 0
-  call void @putstr(i8* %t86)
-  %t87 = getelementptr inbounds [16 x i8], [16 x i8]* @.str11, i64 0, i64 0
-  call void @putstr(i8* %t87)
+  store i32 1, i32* %t39
+  store i32 114, i32* %t40
+  store i32 1, i32* %t41
+  store i32 2, i32* %t42
+  store i32 114, i32* %t43
+  store i32 514, i32* %t44
+  %t46 = getelementptr inbounds [5 x i32], [5 x i32]* %t45, i32 0, i32 0
+  store i32 0, i32* %t46
+  %t47 = getelementptr inbounds [5 x i32], [5 x i32]* %t45, i32 0, i32 1
+  store i32 0, i32* %t47
+  %t48 = getelementptr inbounds [5 x i32], [5 x i32]* %t45, i32 0, i32 2
+  store i32 0, i32* %t48
+  %t49 = getelementptr inbounds [5 x i32], [5 x i32]* %t45, i32 0, i32 3
+  store i32 0, i32* %t49
+  %t50 = getelementptr inbounds [5 x i32], [5 x i32]* %t45, i32 0, i32 4
+  store i32 0, i32* %t50
+  %t51 = getelementptr inbounds [5 x i32], [5 x i32]* %t45, i32 0, i32 0
+  store i32 1, i32* %t51
+  %t52 = getelementptr inbounds [5 x i32], [5 x i32]* %t45, i32 0, i32 1
+  store i32 2, i32* %t52
+  %t53 = getelementptr inbounds [5 x i32], [5 x i32]* %t45, i32 0, i32 2
+  store i32 3, i32* %t53
+  %t54 = getelementptr inbounds [5 x i32], [5 x i32]* %t45, i32 0, i32 3
+  store i32 4, i32* %t54
+  %t55 = getelementptr inbounds [5 x i32], [5 x i32]* %t45, i32 0, i32 4
+  store i32 5, i32* %t55
+  %t57 = getelementptr inbounds [5 x i32], [5 x i32]* %t56, i32 0, i32 0
+  store i32 0, i32* %t57
+  %t58 = getelementptr inbounds [5 x i32], [5 x i32]* %t56, i32 0, i32 1
+  store i32 0, i32* %t58
+  %t59 = getelementptr inbounds [5 x i32], [5 x i32]* %t56, i32 0, i32 2
+  store i32 0, i32* %t59
+  %t60 = getelementptr inbounds [5 x i32], [5 x i32]* %t56, i32 0, i32 3
+  store i32 0, i32* %t60
+  %t61 = getelementptr inbounds [5 x i32], [5 x i32]* %t56, i32 0, i32 4
+  store i32 0, i32* %t61
+  %t62 = getelementptr inbounds [5 x i32], [5 x i32]* %t56, i32 0, i32 0
+  store i32 6, i32* %t62
+  %t63 = getelementptr inbounds [5 x i32], [5 x i32]* %t56, i32 0, i32 1
+  store i32 7, i32* %t63
+  %t64 = getelementptr inbounds [5 x i32], [5 x i32]* %t56, i32 0, i32 2
+  store i32 8, i32* %t64
+  %t65 = getelementptr inbounds [5 x i32], [5 x i32]* %t56, i32 0, i32 3
+  store i32 9, i32* %t65
+  %t67 = getelementptr inbounds [6 x i32], [6 x i32]* %t66, i32 0, i32 0
+  store i32 0, i32* %t67
+  %t68 = getelementptr inbounds [6 x i32], [6 x i32]* %t66, i32 0, i32 1
+  store i32 0, i32* %t68
+  %t69 = getelementptr inbounds [6 x i32], [6 x i32]* %t66, i32 0, i32 2
+  store i32 0, i32* %t69
+  %t70 = getelementptr inbounds [6 x i32], [6 x i32]* %t66, i32 0, i32 3
+  store i32 0, i32* %t70
+  %t71 = getelementptr inbounds [6 x i32], [6 x i32]* %t66, i32 0, i32 4
+  store i32 0, i32* %t71
+  %t72 = getelementptr inbounds [6 x i32], [6 x i32]* %t66, i32 0, i32 5
+  store i32 0, i32* %t72
+  %t73 = getelementptr inbounds [6 x i32], [6 x i32]* %t66, i32 0, i32 0
+  store i32 10, i32* %t73
+  %t74 = getelementptr inbounds [6 x i32], [6 x i32]* %t66, i32 0, i32 1
+  store i32 11, i32* %t74
+  %t75 = getelementptr inbounds [6 x i32], [6 x i32]* %t66, i32 0, i32 2
+  store i32 12, i32* %t75
+  %t76 = getelementptr inbounds [22 x i8], [22 x i8]* @.str23, i64 0, i64 0
+  call void @putstr(i8* %t76)
+  call void @putint(i32 1)
+  %t77 = getelementptr inbounds [2 x i8], [2 x i8]* @.str24, i64 0, i64 0
+  call void @putstr(i8* %t77)
+  call void @putint(i32 8)
+  %t78 = getelementptr inbounds [2 x i8], [2 x i8]* @.str25, i64 0, i64 0
+  call void @putstr(i8* %t78)
+  call void @putint(i32 11)
+  %t79 = getelementptr inbounds [2 x i8], [2 x i8]* @.str26, i64 0, i64 0
+  call void @putstr(i8* %t79)
+  %t87 = getelementptr inbounds [5 x i32], [5 x i32]* %t86, i32 0, i32 0
+  store i32 0, i32* %t87
+  %t88 = getelementptr inbounds [5 x i32], [5 x i32]* %t86, i32 0, i32 1
+  store i32 0, i32* %t88
+  %t89 = getelementptr inbounds [5 x i32], [5 x i32]* %t86, i32 0, i32 2
+  store i32 0, i32* %t89
+  %t90 = getelementptr inbounds [5 x i32], [5 x i32]* %t86, i32 0, i32 3
+  store i32 0, i32* %t90
+  %t91 = getelementptr inbounds [5 x i32], [5 x i32]* %t86, i32 0, i32 4
+  store i32 0, i32* %t91
+  %t92 = getelementptr inbounds [5 x i32], [5 x i32]* %t86, i32 0, i32 0
+  store i32 1, i32* %t92
+  %t93 = getelementptr inbounds [5 x i32], [5 x i32]* %t86, i32 0, i32 1
+  store i32 2, i32* %t93
+  %t94 = getelementptr inbounds [5 x i32], [5 x i32]* %t86, i32 0, i32 2
+  store i32 3, i32* %t94
+  %t95 = getelementptr inbounds [5 x i32], [5 x i32]* %t86, i32 0, i32 3
+  store i32 4, i32* %t95
+  %t96 = getelementptr inbounds [5 x i32], [5 x i32]* %t86, i32 0, i32 4
+  store i32 5, i32* %t96
+  %t98 = getelementptr inbounds [5 x i32], [5 x i32]* %t97, i32 0, i32 0
+  store i32 0, i32* %t98
+  %t99 = getelementptr inbounds [5 x i32], [5 x i32]* %t97, i32 0, i32 1
+  store i32 0, i32* %t99
+  %t100 = getelementptr inbounds [5 x i32], [5 x i32]* %t97, i32 0, i32 2
+  store i32 0, i32* %t100
+  %t101 = getelementptr inbounds [5 x i32], [5 x i32]* %t97, i32 0, i32 3
+  store i32 0, i32* %t101
+  %t102 = getelementptr inbounds [5 x i32], [5 x i32]* %t97, i32 0, i32 4
+  store i32 0, i32* %t102
+  %t103 = getelementptr inbounds [5 x i32], [5 x i32]* %t97, i32 0, i32 0
+  store i32 1, i32* %t103
+  %t104 = getelementptr inbounds [5 x i32], [5 x i32]* %t97, i32 0, i32 1
+  store i32 2, i32* %t104
+  %t105 = getelementptr inbounds [5 x i32], [5 x i32]* %t97, i32 0, i32 2
+  store i32 3, i32* %t105
+  %t106 = getelementptr inbounds [5 x i32], [5 x i32]* %t97, i32 0, i32 3
+  store i32 4, i32* %t106
+  store i32 2, i32* %t80
+  store i32 1, i32* %t80
+  store i32 1, i32* %t80
+  store i32 0, i32* %t80
+  store i32 1, i32* %t80
+  %t107 = load i32, i32* %t80
+  %t108 = mul i32 2, %t107
+  store i32 %t108, i32* %t80
+  store i32 58, i32* %t80
+  call void @func1()
+  %t109 = call i32 @func2(i32 1)
+  %t110 = getelementptr inbounds [5 x i32], [5 x i32]* %t86, i32 0, i32 0
+  call void @func3(i32* %t110)
+  %t111 = call i32 @func4(i32 1, i32 114)
+  %t112 = getelementptr inbounds [5 x i32], [5 x i32]* %t97, i32 0, i32 0
+  call void @func5(i32* %t112, i32 1)
   store i32 0, i32* %t1
   ret i32 0
 }

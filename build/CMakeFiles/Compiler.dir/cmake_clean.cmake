@@ -1,6 +1,12 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/Compiler.dir/src/backend/ir_module.cpp.o"
+  "CMakeFiles/Compiler.dir/src/backend/ir_module.cpp.o.d"
   "CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.o"
   "CMakeFiles/Compiler.dir/src/backend/llvm_generator.cpp.o.d"
+  "CMakeFiles/Compiler.dir/src/backend/mips_generator.cpp.o"
+  "CMakeFiles/Compiler.dir/src/backend/mips_generator.cpp.o.d"
+  "CMakeFiles/Compiler.dir/src/backend/optimization_options.cpp.o"
+  "CMakeFiles/Compiler.dir/src/backend/optimization_options.cpp.o.d"
   "CMakeFiles/Compiler.dir/src/error/error.cpp.o"
   "CMakeFiles/Compiler.dir/src/error/error.cpp.o.d"
   "CMakeFiles/Compiler.dir/src/frontend/lexer.cpp.o"
