@@ -819,6 +819,7 @@ CMakeFiles/Compiler.dir/src/main.cpp.o: \
   /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/backend/../error.h \
   /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/backend/../token.h \
   /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/backend/mips_generator.h \
+  /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/backend/optimization_options.h \
   /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/midend/visitor.h \
   /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/midend/../error.h \
   /Users/peko/Projects/GithubProjects/cpp-compiler/src/../include/midend/../token.h
